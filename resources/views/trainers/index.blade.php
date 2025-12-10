@@ -379,28 +379,29 @@
                 <p>فريق من الخبراء في مجال اللياقة البدنية والتغذية</p>
             </div>
             <div class="row g-4">
-                <div class="col-md-4">
-                    <div class="trainer-card fade-in">
-                        <div class="trainer-image">
-                            <i class="fas fa-user"></i>
+                @foreach ($trainers as $trainer)
+                    <div class="col-md-4">
+                        <div class="trainer-card fade-in">
+                            <div class="trainer-image">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <h3>{{ $trainer->name }}</h3>
+                            <div class="trainer-specialty">{{ $trainer->specialty }}</div>
+                            <p>{{ $trainer->experience }}</p>
+                            <ul class="trainer-experience">
+                                <li><i class="fas fa-certificate"></i>{{ $trainer->certificate_1 }}</li>
+                                <li><i class="fas fa-trophy"></i>{{ $trainer->certificate_2 }}</li>
+                                <li><i class="fas fa-users"></i>{{ $trainer->certificate_3 }}</li>
+                            </ul>
+                            <div class="trainer-social">
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                            </div>
+                            <a href="#" class="btn-trainer">احجز جلسة</a>
                         </div>
-                        <h3> محسن عبد المنعم</h3>
-                        <div class="trainer-specialty">مدرب قوة وبناء عضلات</div>
-                        <p>خبرة أكثر من 10 سنوات في تدريب القوة وبناء العضلات. حاصل على شهادات معتمدة من الاتحاد الدولي
-                            لللياقة البدنية.</p>
-                        <ul class="trainer-experience">
-                            <li><i class="fas fa-certificate"></i> شهادة مدرب معتمد</li>
-                            <li><i class="fas fa-trophy"></i> بطل سابق في رفع الأثقال</li>
-                            <li><i class="fas fa-users"></i> أكثر من 500 عميل راضٍ</li>
-                        </ul>
-                        <div class="trainer-social">
-                            <a href="#"><i class="fab fa-instagram"></i></a>
-                            <a href="#"><i class="fab fa-twitter"></i></a>
-                        </div>
-                        <a href="#" class="btn-trainer">احجز جلسة</a>
                     </div>
-                </div>
-                <div class="col-md-4">
+                @endforeach
+                {{-- <div class="col-md-4">
                     <div class="trainer-card fade-in">
                         <div class="trainer-image">
                             <i class="fas fa-user"></i>
@@ -504,7 +505,7 @@
                         </div>
                         <a href="#" class="btn-trainer">احجز جلسة</a>
                     </div>
-                </div>
+                </div> --}}
             </div>
         </div>
     </section>

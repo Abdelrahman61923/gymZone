@@ -69,8 +69,13 @@
         }
 
         @keyframes glow {
-            from { text-shadow: 0 0 10px rgba(255, 140, 0, 0.5); }
-            to { text-shadow: 0 0 20px rgba(255, 140, 0, 0.8), 0 0 30px rgba(255, 140, 0, 0.5); }
+            from {
+                text-shadow: 0 0 10px rgba(255, 140, 0, 0.5);
+            }
+
+            to {
+                text-shadow: 0 0 20px rgba(255, 140, 0, 0.8), 0 0 30px rgba(255, 140, 0, 0.5);
+            }
         }
 
         .nav-link {
@@ -331,6 +336,7 @@
             .hero-section h1 {
                 font-size: 2rem;
             }
+
             .contact-form {
                 padding: 30px 20px;
             }
@@ -357,7 +363,7 @@
                             <i class="fas fa-map-marker-alt"></i>
                         </div>
                         <h3>العنوان</h3>
-                        <p>   <br>  معهد العالي للدراسات المتطورة<br>مبنى GymZone</p>
+                        <p> <br> معهد العالي للدراسات المتطورة<br>مبنى GymZone</p>
                     </div>
                 </div>
                 <div class="col-md-4">
@@ -382,6 +388,7 @@
         </div>
     </section>
 
+
     <!-- Contact Form Section -->
     <section style="padding: 80px 0; background: var(--bg-primary);">
         <div class="container">
@@ -389,34 +396,53 @@
                 <div class="col-lg-8 mx-auto">
                     <div class="contact-form fade-in">
                         <h2>أرسل لنا رسالة</h2>
-                        <form id="contactForm">
+                        @if (session('success'))
+                            <div class="alert alert-success">
+                                {{ session('success') }}
+                            </div>
+                        @endif
+                        <form id="contactForm" action="{{ route('store') }}" method="post">
+                            @csrf
                             <div class="row">
                                 <div class="col-md-6">
                                     <div class="form-group">
                                         <label for="name">الاسم</label>
-                                        <input type="text" class="form-control" id="name" placeholder="أدخل اسمك" required>
+                                        <input type="text" class="form-control" id="name" name="name"
+                                            placeholder="أدخل اسمك" required>
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="form-group">
                                         <label for="email">البريد الإلكتروني</label>
-                                        <input type="email" class="form-control" id="email" placeholder="أدخل بريدك الإلكتروني" required>
+                                        <input type="email" class="form-control" id="email" name="email"
+                                            placeholder="أدخل بريدك الإلكتروني" required>
                                     </div>
                                 </div>
                             </div>
                             <div class="form-group">
                                 <label for="phone">رقم الهاتف</label>
-                                <input type="tel" class="form-control" id="phone" placeholder="أدخل رقم هاتفك">
+                                <input type="tel" class="form-control" id="phone" name="phone_number"
+                                    placeholder="أدخل رقم هاتفك">
+                            </div>
+                            <div class="form-group">
+                                <label for="">المدربين</label>
+                                <select class="form-control" name="trainer_id">
+                                    <option selected>إختر المدرب الذى تريد التواصل معه</option>
+                                    @foreach ($trainers as $trainer)
+                                        <option value="{{ $trainer->id }}">{{ $trainer->name }}</option>
+                                    @endforeach
+                                </select>
                             </div>
                             <div class="form-group">
                                 <label for="subject">الموضوع</label>
-                                <input type="text" class="form-control" id="subject" placeholder="موضوع الرسالة" required>
+                                <input type="text" class="form-control" id="subject" name="subject"
+                                    placeholder="موضوع الرسالة" required>
                             </div>
                             <div class="form-group">
                                 <label for="message">الرسالة</label>
-                                <textarea class="form-control" id="message" placeholder="اكتب رسالتك هنا..." required></textarea>
+                                <textarea class="form-control" id="message" name="message" placeholder="اكتب رسالتك هنا..." required></textarea>
                             </div>
-                            <button type="submit" class="btn-submit">
+                            <button type="submit" class="btn-submit" id="submitBtn">
                                 <i class="fas fa-paper-plane me-2"></i>إرسال الرسالة
                             </button>
                         </form>
@@ -431,9 +457,10 @@
         <div class="container">
             <div class="map-container fade-in">
                 <div>
-                    <i class="fas fa-map-marked-alt" style="font-size: 3rem; color: var(--accent-color); margin-bottom: 20px;"></i>
+                    <i class="fas fa-map-marked-alt"
+                        style="font-size: 3rem; color: var(--accent-color); margin-bottom: 20px;"></i>
                     <p>خريطة الموقع</p>
-                    <p style="font-size: 0.9rem; margin-top: 10px;">   معهد العالي للدراسات المتطوره</p>
+                    <p style="font-size: 0.9rem; margin-top: 10px;"> معهد العالي للدراسات المتطوره</p>
                 </div>
             </div>
         </div>
@@ -441,6 +468,15 @@
 @endsection
 
 @push('scripts')
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            @if (!auth()->check())
+                e.preventDefault();
+                alert('يجب تسجيل الدخول لإرسال رسالة.');
+                window.location.href = "{{ route('login') }}";
+            @endif
+        });
+    </script>
     <script>
         window.addEventListener('scroll', function() {
             const navbar = document.querySelector('.navbar');

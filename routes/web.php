@@ -32,6 +32,7 @@ Route::get('trainers', [TrainerController::class, 'index'])->name('trainers');
 Route::get('bmi', [BmiController::class, 'index'])->name('bmi');
 Route::get('blogs', [BlogController::class, 'index'])->name('blogs');
 Route::get('contact', [ContactCotroller::class, 'index'])->name('contact');
+Route::post('contact', [ContactCotroller::class, 'store'])->name('store');
 
 Auth::routes();
 Route::post('/logout', [LoginController::class, 'logout'])->name('logout');

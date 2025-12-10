@@ -13,6 +13,13 @@ return new class extends Migration
     {
         Schema::create('trainers', function (Blueprint $table) {
             $table->id();
+            $table->string('name');
+            $table->string('image')->nullable();
+            $table->string('specialty')->nullable();
+            $table->text('experience')->nullable();
+            $table->string('certificate_1')->nullable();
+            $table->string('certificate_2')->nullable();
+            $table->string('certificate_3')->nullable();
             $table->timestamps();
         });
     }
